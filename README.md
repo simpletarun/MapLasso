@@ -1,54 +1,61 @@
-# Map Lasso
+﻿# Map Lasso
 
-Map Lasso is a Chrome extension (Manifest V3) for extracting local business leads from Google Maps. Draw a shape on the map, and it collects businesses inside that area with contact details you can review, track, and export.
+Map Lasso is a Chrome extension (Manifest V3) that turns a Google Maps area into a lead list. Draw a shape on the map, collect the businesses inside it, and export the results for outreach.
 
-## What it does
+## Features
 
-- Draw a custom area on Google Maps and extract businesses inside it
-- Collects business details such as name, category, address, phone, website, rating, and map link
-- Finds emails and social links from business websites (when available)
-- Formats phone numbers for WhatsApp-ready use
-- Lead tracking/status inside the panel
-- Export results to CSV or Excel
-- Runs on Google Maps domains (`maps.google.*` / `google.*/maps`)
+- **Draw to select an area** — lasso, circle, or rectangle directly on Google Maps.
+- **Extract business leads** — name, category, address, phone, website, rating, and Google Maps link.
+- **WhatsApp-ready phones** — phone numbers are normalized to international format (auto-detects country code from the selected area, with manual override).
+- **Email & social discovery** — finds emails and social links from business websites when available.
+- **Lead tracking** — mark and manage lead status inside the panel.
+- **Export** — download results as CSV or Excel (`.xlsx`); export respects the active filter.
+- **Works across Google Maps domains** — supports `google.*/maps` and `maps.google.*`.
 
 ## Install (unpacked)
 
-1. Clone or download this repository.
+1. Clone or download this repository (or grab the zip from [Releases](https://github.com/simpletarun/MapLasso/releases)).
 2. Open `chrome://extensions` in Chrome.
 3. Enable **Developer mode**.
-4. Click **Load unpacked** and select this project folder.
-5. Open Google Maps and launch Map Lasso from the extension popup/panel.
+4. Click **Load unpacked** and select the project folder.
 
-## Usage
+## How to use
 
-1. Open Google Maps and search/browse the area you want.
-2. Open Map Lasso.
-3. Draw a shape around the target area.
-4. Let it scan and collect results.
-5. Review leads, then export to CSV/Excel.
+1. Open [Google Maps](https://www.google.com/maps) and navigate to your target area.
+2. Open Map Lasso (extension icon, or `Ctrl+Shift+L` / `Command+Shift+L` on Mac).
+3. Pick a draw tool and outline the area you want to scan.
+4. Review the collected leads in the panel (filter, check status, find emails as needed).
+5. Export to **CSV** or **Excel**.
 
-Keyboard shortcut (default): `Ctrl+Shift+L` (`Command+Shift+L` on Mac) to toggle the panel.
+> Tip: Leave the country code empty to auto-detect it from the drawn area, or enter one manually to control phone formatting.
 
 ## Project structure
 
-- `manifest.json` — extension manifest (MV3)
-- `background.js` — service worker
-- `content/` — content scripts injected on Google Maps (core, UI, CRM, email, main)
-- `popup/` — extension popup UI
-- `fonts/`, `icons/` — bundled assets
-- `ticker-worker.js` — worker used by the extension
-- `tests/` — self-check/UI check scripts
+```text
+.
+├── manifest.json        # Extension manifest (MV3)
+├── background.js        # Service worker
+├── content/             # Content scripts (core, UI, CRM, email, main)
+├── popup/               # Extension popup
+├── icons/               # Extension icons
+├── fonts/               # Bundled font (Inter)
+├── ticker-worker.js     # Worker used by the extension
+└── tests/               # Self-check / UI check scripts
+```
 
 ## Permissions
 
-- `scripting`, `activeTab`, `storage`, `unlimitedStorage`, `downloads`
-- Optional host permissions (`http://*/*`, `https://*/*`) for fetching business site data when needed
+| Permission | Why |
+|---|---|
+| `scripting`, `activeTab` | Inject/run the panel on the active Google Maps tab |
+| `storage`, `unlimitedStorage` | Save leads/settings locally |
+| `downloads` | Export CSV/Excel files |
+| `http://*/*`, `https://*/*` (optional) | Fetch business websites for email/social discovery (only when used) |
 
 ## Privacy
 
-See [PRIVACY.md](PRIVACY.md).
+Map Lasso runs locally in your browser. See [PRIVACY.md](PRIVACY.md) for details.
 
 ## License
 
-See [LICENSE](LICENSE).
+[MIT](LICENSE)
