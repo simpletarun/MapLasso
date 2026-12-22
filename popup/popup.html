@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Map Lasso</title>
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      src: url('../fonts/inter-var-latin.woff2') format('woff2');
+      font-weight: 100 900; font-style: normal; font-display: swap;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 336px; font-family: 'Inter', 'SF Pro Text', -apple-system, 'Segoe UI Variable Text',
+        'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(180deg, #0f1423 0%, #0a0e19 100%); color: #e8ecf4;
+      font-size: 13px; line-height: 1.5; letter-spacing: -.005em;
+      -webkit-font-smoothing: antialiased;
+    }
+    .head {
+      padding: 15px 17px;
+      background: linear-gradient(115deg, rgba(12,32,64,.65) 0%, rgba(20,28,66,.55) 45%, rgba(46,36,94,.55) 100%);
+      display: flex; gap: 12px; align-items: center;
+      border-bottom: 1px solid rgba(148,163,184,.14);
+    }
+    .logo {
+      width: 38px; height: 38px; border-radius: 12px; flex: 0 0 auto;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,.55);
+    }
+    .logo img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .head b { display: block; font-size: 15px; font-weight: 700; color: #fff; letter-spacing: .1px; }
+    .head span { font-size: 11px; font-weight: 500; color: #8da2c0; }
+    .body { padding: 15px 17px; }
+    #status { border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; font-weight: 550; line-height: 1.45; }
+    .ok { background: rgba(22,101,52,.28); color: #4ade80; border: 1px solid rgba(74,222,128,.32); }
+    .bad { background: rgba(63,18,18,.35); color: #fca5a5; border: 1px solid rgba(248,113,113,.32); }
+    .wait { background: rgba(30,42,69,.4); color: #93c5fd; border: 1px solid rgba(59,130,246,.32); }
+    button.primary {
+      width: 100%; padding: 12px; border: none; border-radius: 13px; cursor: pointer;
+      font-family: inherit; font-size: 13.5px; font-weight: 700; letter-spacing: .2px; color: #fff;
+      background: linear-gradient(135deg, #0284c7 0%, #4f46e5 70%, #7c3aed 130%);
+      box-shadow: 0 4px 18px -4px rgba(79,70,229,.55), inset 0 1px 0 rgba(255,255,255,.22);
+      transition: all .16s cubic-bezier(.4,0,.2,1);
+    }
+    button.primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    button.primary:active { transform: translateY(0) scale(.98); }
+    button.primary:disabled { opacity: .4; cursor: default; filter: none; transform: none; }
+    .steps { margin-top: 14px; display: grid; gap: 7px; }
+    .step { display: flex; gap: 9px; align-items: flex-start; color: #8da2c0; font-size: 12px; }
+    .step b { color: #c4d1e6; font-weight: 600; }
+    .step .n {
+      flex: 0 0 auto; width: 17px; height: 17px; margin-top: 1.5px; border-radius: 6px;
+      background: rgba(56,189,248,.14); border: 1px solid rgba(56,189,248,.28); color: #7dd3fc;
+      font-size: 9.5px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="head">
+    <div class="logo"><img src="../icons/icon48.png" alt="Map Lasso logo"></div>
+    <div><b>Map Lasso</b><span id="ver-line">Google Maps lead extractor</span></div>
+  </div>
+  <div class="body">
+    <div id="status" class="wait">Checking this tab…</div>
+    <button class="primary" id="open-panel" disabled>Open Map Lasso on this tab</button>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><span><b>Draw</b> — lasso / circle / box over any area on the map</span></div>
+      <div class="step"><span class="n">2</span><span><b>Extract</b> — every business inside it, category-wise</span></div>
+      <div class="step"><span class="n">3</span><span><b>Enrich</b> — WhatsApp-ready phones + emails &amp; social links</span></div>
+      <div class="step"><span class="n">4</span><span><b>Export</b> — a clean CSV or Excel (.xlsx) with every lead column</span></div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

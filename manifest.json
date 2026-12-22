@@ -1,0 +1,138 @@
+{
+  "manifest_version": 3,
+  "name": "Map Lasso — Local Business Lead Extractor",
+  "short_name": "Map Lasso",
+  "version": "2.6.5",
+  "description": "Draw any shape on Google Maps to extract every business inside it, with WhatsApp-ready phones, emails and social links, lead tracking, and CSV / Excel export.",
+  "minimum_chrome_version": "116",
+  "permissions": ["scripting", "activeTab", "storage", "unlimitedStorage", "downloads"],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Map Lasso — Local Business Lead Extractor",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["ticker-worker.js"],
+      "matches": ["https://*/*"]
+    }
+  ],
+  "commands": {
+    "toggle-panel": {
+      "suggested_key": { "default": "Ctrl+Shift+L", "mac": "Command+Shift+L" },
+      "description": "Toggle the Map Lasso panel on the Google Maps tab"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.google.com/maps*",
+        "https://maps.google.com/*",
+        "https://www.google.co.in/maps*",
+        "https://www.google.co.uk/maps*",
+        "https://www.google.ca/maps*",
+        "https://www.google.com.au/maps*",
+        "https://www.google.de/maps*",
+        "https://www.google.fr/maps*",
+        "https://www.google.es/maps*",
+        "https://www.google.it/maps*",
+        "https://www.google.nl/maps*",
+        "https://www.google.pl/maps*",
+        "https://www.google.com.br/maps*",
+        "https://www.google.com.mx/maps*",
+        "https://www.google.co.jp/maps*",
+        "https://www.google.co.kr/maps*",
+        "https://www.google.ae/maps*",
+        "https://www.google.com.sg/maps*",
+        "https://www.google.com.hk/maps*",
+        "https://www.google.ie/maps*",
+        "https://www.google.se/maps*",
+        "https://www.google.ch/maps*",
+        "https://www.google.at/maps*",
+        "https://www.google.be/maps*",
+        "https://www.google.com.tr/maps*",
+        "https://www.google.co.th/maps*",
+        "https://www.google.com.vn/maps*",
+        "https://www.google.com.ph/maps*",
+        "https://www.google.co.nz/maps*",
+        "https://www.google.com.ar/maps*",
+        "https://www.google.cl/maps*",
+        "https://www.google.com.co/maps*",
+        "https://www.google.com.pe/maps*",
+        "https://www.google.co.za/maps*",
+        "https://www.google.com.ng/maps*",
+        "https://www.google.com.eg/maps*",
+        "https://www.google.com.pk/maps*",
+        "https://www.google.com.bd/maps*",
+        "https://www.google.com.my/maps*",
+        "https://www.google.co.id/maps*",
+        "https://maps.google.co.in/*",
+        "https://maps.google.co.uk/*",
+        "https://maps.google.ca/*",
+        "https://maps.google.com.au/*",
+        "https://maps.google.de/*",
+        "https://maps.google.fr/*",
+        "https://maps.google.es/*",
+        "https://maps.google.it/*",
+        "https://maps.google.nl/*",
+        "https://maps.google.pl/*",
+        "https://maps.google.com.br/*",
+        "https://maps.google.com.mx/*",
+        "https://maps.google.co.jp/*",
+        "https://maps.google.co.kr/*",
+        "https://maps.google.ae/*",
+        "https://maps.google.com.sg/*",
+        "https://maps.google.com.hk/*",
+        "https://maps.google.ie/*",
+        "https://maps.google.se/*",
+        "https://maps.google.ch/*",
+        "https://maps.google.at/*",
+        "https://maps.google.be/*",
+        "https://maps.google.com.tr/*",
+        "https://maps.google.co.th/*",
+        "https://maps.google.com.vn/*",
+        "https://maps.google.com.ph/*",
+        "https://maps.google.co.nz/*",
+        "https://maps.google.com.ar/*",
+        "https://maps.google.cl/*",
+        "https://maps.google.com.co/*",
+        "https://maps.google.com.pe/*",
+        "https://maps.google.co.za/*",
+        "https://maps.google.com.ng/*",
+        "https://maps.google.com.eg/*",
+        "https://maps.google.com.pk/*",
+        "https://maps.google.com.bd/*",
+        "https://maps.google.com.my/*",
+        "https://maps.google.co.id/*"
+      ],
+      "js": [
+        "content/00-shared.js",
+        "content/01-core.js",
+        "content/02-ui.js",
+        "content/03-crm.js",
+        "content/04-emails.js",
+        "content/05-main.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}
