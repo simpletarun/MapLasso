@@ -22,7 +22,7 @@ Map Lasso is a Chrome extension (Manifest V3) that turns a Google Maps area into
 ## How to use
 
 1. Open [Google Maps](https://www.google.com/maps) and navigate to your target area.
-2. Open Map Lasso (extension icon, or `Ctrl+Shift+L` / `Command+Shift+L` on Mac).
+2. Open Map Lasso extension icon
 3. Pick a draw tool and outline the area you want to scan.
 4. Review the collected leads in the panel (filter, check status, find emails as needed).
 5. Export to **CSV** or **Excel**.
