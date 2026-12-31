@@ -2,6 +2,10 @@
 
 Map Lasso is a Chrome extension (Manifest V3) that turns a Google Maps area into a lead list. Draw a shape on the map, collect the businesses inside it, and export the results for outreach.
 
+## Demo
+
+![Map Lasso demo](assets/map-lasso-demo.gif)
+
 ## Features
 
 - **Draw to select an area** — lasso, circle, or rectangle directly on Google Maps.
